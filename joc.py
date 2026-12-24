@@ -1,7 +1,5 @@
-from fonsInversio import fons
 from govern import govern
-from poblacio import poblacio
-from estat import estat
+from mercat import mercat
 
 
 class joc():
@@ -9,16 +7,12 @@ class joc():
     """
     Atributs:
         - govern: Actor que pren les decisions.
-        - poblacio: Variable d'entorn.
-        - fons: Variable d'entorn.
         - any: loop actual.
-        - estatActual: Conté l'informació de l'estat actual, el formata i en calcula les recompenses.
+        - mercat: Mercat conté els actors que conformen l'entorn al que s'enfronta l'actor.
         
     Mètodes:
         - retornaEstat: Retorna l'estat actual. S'utilitza per a que l'actor pugui prendre decisions.
         - retornaAccions: Retorna les accions possibles del actor.
-        - codificaEstat: Converteix l'estat en un identificador únic per a poder usar-lo com a clau de diccionari. 
-        - codificaAccio: Dónada una acció la codifica amb un identificador únic per a poder usar-se com a clau de diccionari.
         - llistaAccionsPossibles: Llista les accions possibles que pot duur a terme el govern.
         - efectuaAccio: Dónada una acció en determina el outcome i n'aplica els canvis.
         - retornaRecompensaActual: Retorna la recompensa de l'estat actual.
@@ -31,5 +25,26 @@ class joc():
 
         self.any = 0
         self.govern =  govern()
-        self.estatActual = estat(1,2,3)
-        
+        self.mercat = mercat()
+        #VALORS TEMPORALS POTSER ES POT IMPLEMENTAR QUE EL GOVERN ELS CANVII.
+        self.imp_poblacio = 0.1
+        self.imp_empresa = 0.3
+
+    def retornaEstat(self):
+        return (self.govern.retornaAccions(), self.mercat.retornaEstatMercat())
+    
+    def retornaAccions(self):
+        return self.govern.retornaAccions()
+
+    def efectuaAccio(self, nom_accio):
+
+        recapte = self.mercat.produirAccio(nom_accio, self.imp_poblacio, self.imp_empresa)
+        self.govern.accioFeta(nom_accio)
+
+        self.govern.aprovarPresupostos(recapte)
+
+        return self.retornaEstat()
+
+    def retornaRecompensa(self):
+
+        return self.mercat.retornaRecompensa()
