@@ -32,7 +32,7 @@ class fonsInversio():
 
     def retornaEstatFons(self):
         rate_relatiu = math.floor((self.rate/ 80_000)*100)
-        percent_oficines = math.floor((self.oficines/self.immobles+self.oficines)*100)
+        percent_oficines = math.floor((self.oficines/(self.immobles+self.oficines))*100)
         return (rate_relatiu,percent_oficines)
     
     def retornaImpostos(self, percentatge):
@@ -44,33 +44,35 @@ class fonsInversio():
     
     def apujaRate(self):
 
-        aleatori = random.random(0.1, 0.3)
+        aleatori = random.uniform(0.1, 0.3)
         self.rate = math.floor( self.rate + (self.rate*aleatori) )
 
     def disminueixRate(self):
 
-        aleatori = random.random(0.1, 0.3)
+        aleatori = random.uniform(0.1, 0.3)
         self.rate = math.floor( self.rate - (self.rate*aleatori) )
 
     def construeixOficines(self):
-        aleatori = random.random(0.05, 0.2)
+        aleatori = random.uniform(0.05, 0.2)
         oficinesNoves = math.floor(self.immobles*aleatori)
+        self.immobles -= oficinesNoves
+        self.oficines+= oficinesNoves
 
     def triaEstrategia(self):
         aleatori = random.randint(1,4)
         if aleatori < 3:
-            self.apujaRate
+            self.apujaRate()
         elif aleatori == 3:
-            self.disminueixRate
+            self.disminueixRate()
         elif aleatori == 4:
-            self.construeixOficines
+            self.construeixOficines()
 
     def exerciciFiscal(self, costHabitabilitatMitja):
 
         self.triaEstrategia()
         #un bloc de 10 vivendes costa aproximadament 1.8M d'€
         while((self.rate/10)*1_800_000 > self.capital):
-            self.disminueixRate
+            self.disminueixRate()
 
         self.capital = self.capital - (self.rate/10)*1_800_000
 

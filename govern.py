@@ -75,7 +75,7 @@ class govern():
         return tuple(resultat)
 
     def accioFeta(self,nom_accio):
-        self.presupost -= accio[nom_accio].retornaCost
+        self.presupost -= self.accions[nom_accio].retornaCost()
 
     def aprovarPresupostos(self, recapte):
         #De moment tot allò recaptat s'aplica com a presupost, després caldrà implementar

@@ -37,7 +37,7 @@ class mercat():
 
         self.accioConcreta(nom_accio)
 
-        self.poblacio.cicleEventual(self.imp_poblacio)
+        self.poblacio.cicleEventual(self.imp_poblacio, self.costHabitabilitatMitja, self.habitatges)
 
         self.habitatges = self.habitatges - self.fonsInversio.immobles
         self.fonsInversio.exerciciFiscal(self.costHabitabilitatMitja)
@@ -60,9 +60,9 @@ class mercat():
         multiplicador = self.poblacio.personesPerHabitatge/3
 
         if multiplicador > 1:
-            multiplicador = 0.08*multiplicador
+            multiplicador = 0.027*multiplicador
         else:
-            multiplicador = 0.08
+            multiplicador = 0.027
 
         self.costHabitabilitatMitja = self.costHabitabilitatMitja *(1+multiplicador)
 

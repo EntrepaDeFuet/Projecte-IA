@@ -22,6 +22,7 @@ class poblacio():
         actualitzarSenseLlar: Càlcul per veure si el nombre de sense llars augmenta o disminueix.
         actualitzacioArtificialSenseLlar: Es disminueix el nombre de sense llar després de la construcció d'albergs.
         retornaDiesVaga: Retorna Quants dies de vaga hi ha hagut aquest any.
+        retornaImpostos: Retorna els impostos dels treballadors.
 
         (No s'ha afegit estadística de natalitat/mortalitat s'ha decidit que la natalitat compensa la mortalitat.
         S'ha fet per tal d'estalviar complexitat al problema. La natalitat i la mortalitat pot ser degut a causa d'events
@@ -35,7 +36,7 @@ class poblacio():
         self.souMitjaTreballador = 0
         self.actualitzarSouMitja(imp_poblacio)
         self.personesPerHabitatge = 0 #En Mitja
-        self.actualitzarPersonesPerHabitatge(vivendesDisponibles)
+        self.actualitzarPersonesPerHabitatge(costHabitabilitatMitja,vivendesDisponibles)
         self.personesSenseLlar = 20_000 # Per definir.
         self.malestar = 0
         self.actualitzarMalestar(costHabitabilitatMitja)
@@ -47,7 +48,7 @@ class poblacio():
         
     
     def actualitzarPersonesPerHabitatge(self, costHabitabilitatMitja, vivendesDisponibles):
-        primer = math.ceil(poblacio/vivendesDisponibles)
+        primer = math.ceil(self.poblacio/vivendesDisponibles)
         segon = math.ceil(costHabitabilitatMitja/(0.35 * self.souMitjaTreballador))
         self.personesPerHabitatge = max(primer, segon)
 
@@ -63,42 +64,48 @@ class poblacio():
     def eventEmigracio(self):
 
         if self.malestar > 1:
-            valor =random.randint(1.75, 2.5)
+            valor =random.uniform(1.75, 2.5)
         else:
-            aleatori = random.randint(1, 10)
+            aleatori = random.uniform(1, 10)
 
             if aleatori < 4:
-                valor = random.randint(0.25, 1.0)
+                valor = random.uniform(0.25, 1.0)
             elif aleatori < 8:
-                valor = random.randint(1.0, 1.75)
+                valor = random.uniform(1.0, 1.75)
             elif aleatori <= 10:
-                valor = random.randint(1.74, 2.5)
+                valor = random.uniform(1.74, 2.5)
         valor = valor * 0.01
         self.poblacio = self.poblacio - self.poblacio*valor
 
     def eventImmigracio(self):
 
         if self.malestar > 1:
-            valor =random.randint(0,0.5)
+            valor =random.uniform(0,0.5)
         else:
-            aleatori = random.randint(1,10)
+            aleatori = random.uniform(1,10)
 
             if aleatori < 3:
-                valor = random.randint(0.5, 2.0)
+                valor = random.uniform(0.5, 2.0)
             elif aleatori < 7:
-                valor = random.randint(2.0,3.5)
+                valor = random.uniform(2.0,3.5)
             elif aleatori <= 10:
-                valor = random.randint(3.5, 5)
+                valor = random.uniform(3.5, 5)
         valor = valor * 0.01
         self.poblacio = self.poblacio + self.poblacio*valor
 
     def actualitzarSenseLlar(self,costHabitabilitatMitja):
 
-        quocient = costHabitabilitatMitja/self.souMitjaTreballador
-        quocient = 0.35 - quocient
-        percentatge = self.poblacio/self.personesSenseLlar
+        quocient = (0.35*self.souMitjaTreballador)/costHabitabilitatMitja
+        quocient =  quocient - 0.35
+        percentatge = self.personesSenseLlar/self.poblacio
         percentatge = percentatge * quocient
         self.personesSenseLlar +=  math.ceil(self.poblacio*percentatge)
+
+        if self.personesSenseLlar < 0:
+            self.personesSenseLlar = 0
+
+        #En teoria no cal arribar a aquesta clausula ja que hi ha casos limit, pero és interessant posar-la per seguretat.
+        self.personesSenseLlar = min(self.personesSenseLlar, self.poblacio)
 
     def actualitzacioArtificialSenseLlar(self):
         #Els albergs municipals tenen entre 30 i 50 places. Es prendrà 40 com a mitjana per tal dels càlculs.
@@ -107,30 +114,43 @@ class poblacio():
         
         #Es calcula que només entre el 20% i el 35% de les persones que accedeixen a un alberg poden tornar a 
         #integrar-se en la societat... Aquest món és una merda.
-        aleatori = random.random(0.2,0.35)
+        aleatori = random.uniform(0.2,0.35)
         aleatori = math.ceil(aleatori * 40_000)
 
         if self.personesSenseLlar <= aleatori:
-            self.personesSenseLlar = math.ceil(random.random(0.01, 0.03) *self.personesSenseLlar)
+            self.personesSenseLlar = math.ceil(random.uniform(0.01, 0.03) *self.personesSenseLlar)
         else:
             self.personesSenseLlar = self.personesSenseLlar - aleatori
 
     def retornaDiesVaga(self):
-
-        return math.floor(3**self.malestar)
+        if self.malestar > 3:
+            return self.malestar*20
+        return min(math.floor(3**self.malestar), 365)
 
     def actualitzarSouMitja(self, imp_poblacio):
         self.souMitjaTreballador = self.souMitjaTreballadorBrut * (1-imp_poblacio)
 
-    def cicleEventual(self, imp_poblacio):
+    def cicleEventual(self, imp_poblacio, costHabitabilitatMitja,vivendesDisponibles):
 
         self.actualitzarSouMitja(imp_poblacio)
 
         self.eventEmigracio()
         self.eventImmigracio()
 
-        self.actualitzarSenseLlar()
-        self.actualitzarMalestar()
+        self.actualitzarPersonesPerHabitatge(costHabitabilitatMitja,vivendesDisponibles)
+        self.actualitzarSenseLlar(costHabitabilitatMitja)
+        self.actualitzarMalestar(costHabitabilitatMitja)
+
+    def retornaImpostos(self, imp_poblacio):
+
+        #Es supossa que totes les vagues són generals i tenen 100% d'assistencia.
+        vaga = self.retornaDiesVaga()
+        preuxdia = self.souMitjaTreballadorBrut/18
+        total = 18*12
+        total -= vaga
+        total = total * preuxdia
+
+        return total * imp_poblacio
     
 
 
