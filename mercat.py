@@ -21,7 +21,8 @@ class mercat():
         #Atributs i paràmetres d'exemple
         self.poblacio = poblacio()
         self.fonsInversio = fons()
-        self.habitatges = 1_000_000
+        self.habitatges = 27_100_000    
+        self.costHabitabilitatMitja = 1_100
         
     def produirAccio(self,nom_accio,imp_poblacio, imp_empresa):
 

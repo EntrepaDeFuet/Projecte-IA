@@ -19,22 +19,42 @@ class govern():
 
     def __init__(self):
 
-        self.presupost = 1_000_000_000
+        self.presupost = 1_000_000_000 #Presupost Inicial.
         self.accions = {}
 
     def initAccions(self):
 
-        accio1 = accio(10_000,"accio1")
-        self.accions[accio1.retornaNom()] = accio1
+        pujarImpostosEmpresa = accio(0,"pujarImpostosEmpresa")
+        self.accions[pujarImpostosEmpresa.retornaNom()] = pujarImpostosEmpresa
 
-        accio2 = accio(20_000,"accio4")
-        self.accions[accio2.retornaNom()] = accio2   
-    
-        accio3 = accio(15_000,"accio3")
-        self.accions[accio3.retornaNom()] = accio3   
+        baixarImpostosEmpresa = accio(0,"baixarImpostosEmpresa")
+        self.accions[baixarImpostosEmpresa.retornaNom()] = baixarImpostosEmpresa
 
-        accio4 = accio(25_000,"accio4")
-        self.accions[accio4.retornaNom()] = accio4
+        pujarImpostosPoblacio = accio(0,"pujarImpostosPoblacio")
+        self.accions[pujarImpostosPoblacio.retornaNom()] = pujarImpostosPoblacio
+
+        baixarImpostosPoblacio = accio(0,"baixarImpostosPoblacio")
+        self.accions[baixarImpostosPoblacio.retornaNom()] = baixarImpostosPoblacio   
+        
+        construirHabitatgePublic = accio(1_000_000_000,"construirHabitatgePublic") #10.000 pisos, Cost Elevat
+        self.accions[construirHabitatgePublic.retornaNom()] = construirHabitatgePublic   
+
+        noIntervencio = accio(0,"noIntervencio")
+        self.accions[noIntervencio.retornaNom()] = noIntervencio 
+
+        invertirObraPrivada = accio(500_000_000,"invertirObraPrivada") #Puja artificialment el rate de construccio dels fons voltors.
+        self.accions[invertirObraPrivada.retornaNom()] = invertirObraPrivada   
+
+        topallDeLloguers = accio(0,"topallDeLloguers") #Disminueix el Cost mitja d'habitabilitat però disminueix el rate.
+        self.accions[topallDeLloguers.retornaNom()] = topallDeLloguers
+
+        ajudesLloguer = accio(500_000_000,"ajudesLloguer")  #Disminueix directament el Cost mitja d'habitabilitat.
+        self.accions[ajudesLloguer.retornaNom()] = ajudesLloguer  
+
+        construccioAlbergs = accio(250_000_000,"construccioAlbergs") #Disminueix la quantitat de sensellars.
+        self.accions[construccioAlbergs.retornaNom()] = construccioAlbergs
+
+        #Es poden afegir més?
 
     def potFerAccio(self, accio):
 

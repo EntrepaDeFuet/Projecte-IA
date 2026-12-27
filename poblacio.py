@@ -1,19 +1,117 @@
+import math
+import random
+
 class poblacio():
     """
-    Cal definir.
+    WIP
+
     Atributs:
+        poblacio: Poblacio total
+        personesPerHabitatge: -
+        personesSenseLlar: -
+        souMitjaTreballador: -
+        Malestar: Càlcul fet a partir del sou mitja, el cost de la vivenda, les persones per habitatge i el nombre de sense llars.
 
     Mètodes:
-        retornaEstatPoblacio: Retorna una tupla amb l'estat actual de la població.
-    """
+        retornaEstatPoblacio: Retorna l'estat actual de la població.
+        actualitzaMalestar: A partir de les dades actuals actualitza el malestar de la poblacio.
+        actualitzarPersonesPerHabitatge: Retorna el maxim entre el quocient de persones i habitatges
+            i el nombre de persones calgudes per pagar un pis de manera cómode.
+        eventEmigració: disminueix la població total en funció del malestar i un factor aleatori.
+        eventImmigració: El fenòmen contrari al de dalt.
+        actualitzarSenseLlar: Càlcul per veure si el nombre de sense llars augmenta o disminueix.
+        actualitzacioArtificialSenseLlar: Es disminueix el nombre de sense llar després de la construcció d'albergs.
+        retornaDiesVaga: Retorna Quants dies de vaga hi ha hagut aquest any.
+        """
 
-    def __init__(self):
+    def __init__(self, costHabitabilitatMitja, vivendesDisponibles):
         #Són dades d'exemple, no són definitives.
-        self.poblacio = 1000000
-        self.lloguers = 10000
-        self.llogaters = 1000
-        self.propietaris = 990000
+        self.poblacio = 1000000 #Més
+        self.souMitjaTreballador = 1_300
+        self.personesPerHabitatge #En Mitja
+        self.actualitzarPersonesPerHabitatge(vivendesDisponibles)
+        self.personesSenseLlar = 20_000 # Per definir.
+        self.malestar
+        self.actualitzarMalestar(costHabitabilitatMitja)
 
     def retornaEstatPoblacio(self):
-        #Aquest codi me l'he tret del barret, caldrà pensar-lo:
-        return (1,2,3)
+        #Malestar sorprenentment ja reflecteix l'estat de la poblacio!
+        #Per tal de reduir el nombre d'estats possibles es fa servir el tant per cent.
+        return math.floor(100*self.malestar)
+        
+    
+    def actualitzarPersonesPerHabitatge(self, costHabitabilitatMitja, vivendesDisponibles):
+        primer = math.ceil(poblacio/vivendesDisponibles)
+        segon = math.ceil(costHabitabilitatMitja/(0.35 * self.souMitjaTreballador))
+        self.personesPerHabitatge = max(primer, segon)
+
+    def actualitzarMalestar(self, costHabitabilitatMitja):
+
+        malestarEsforc = costHabitabilitatMitja/self.souMitjaTreballador
+        malestarPersonesPerHabitatge = ((self.personesPerHabitatge/3) -1)*2
+        malestarSensellar = (self.personesSenseLlar/self.poblacio)*10
+
+        self.malestar = malestarSensellar + malestarEsforc + malestarPersonesPerHabitatge
+
+    def eventEmigracio(self):
+
+        if self.malestar > 1:
+            valor =random.randint(10,15)
+        else:
+            aleatori = random.randint(1,10)
+
+            if aleatori < 4:
+                valor = random.randint(1,3)
+            elif aleatori < 8:
+                valor = random.randint(3,6)
+            elif aleatori <= 10:
+                valor = random.randint(6,9)
+        valor = valor * 0.01
+        self.poblacio = self.poblacio - self.poblacio*valor
+
+
+    def eventImmigracio(self):
+
+        if self.malestar > 1:
+            valor =random.randint(0,2)
+        else:
+            aleatori = random.randint(1,10)
+
+            if aleatori < 3:
+                valor = random.randint(15,20)
+            elif aleatori < 7:
+                valor = random.randint(7,15)
+            elif aleatori <= 10:
+                valor = random.randint(6,9)
+        valor = valor * 0.01
+        self.poblacio = self.poblacio + self.poblacio*valor
+
+    def actualitzarSenseLlar(self,costHabitabilitatMitja):
+
+        quocient = costHabitabilitatMitja/self.souMitjaTreballador
+        quocient = 0.35 - quocient
+        percentatge = self.poblacio/self.personesSenseLlar
+        percentatge = percentatge * quocient
+        self.personesSenseLlar +=  math.ceil(self.poblacio*percentatge)
+
+    def actualitzacioArtificialSenseLlar(self):
+        #Els albergs municipals tenen entre 30 i 50 places. Es prendrà 40 com a mitjana per tal dels càlculs.
+        # Donat que el govern inverteix 250_000_000 i un alberg municipal té un cost aproximat de 2.5M d'€
+        # Es calcula que el nombre de sense sostre que accedeixen al alber és d'uns 4_0000 cada cop.
+        
+        #Es calcula que només entre el 20% i el 35% de les persones que accedeixen a un alberg poden tornar a 
+        #integrar-se en la societat... Aquest món és una merda.
+        aleatori = random.random(0.2,0.35)
+        aleatori = math.ceil(aleatori * 40_000)
+
+        if self.personesSenseLlar <= aleatori:
+            self.personesSenseLlar = math.ceil(random.random(0.01, 0.03) *self.personesSenseLlar)
+        else:
+            self.personesSenseLlar = self.personesSenseLlar - aleatori
+
+    def retornaDiesVaga(self):
+
+        return math.floor(3**self.malestar)
+
+
+
