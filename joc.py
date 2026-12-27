@@ -26,9 +26,6 @@ class joc():
         self.any = 0
         self.govern =  govern()
         self.mercat = mercat()
-        #VALORS TEMPORALS POTSER ES POT IMPLEMENTAR QUE EL GOVERN ELS CANVII.
-        self.imp_poblacio = 0.1
-        self.imp_empresa = 0.3
 
     def retornaEstat(self):
         return (self.govern.retornaAccions(), self.mercat.retornaEstatMercat())
@@ -38,13 +35,13 @@ class joc():
 
     def efectuaAccio(self, nom_accio):
 
-        recapte = self.mercat.produirAccio(nom_accio, self.imp_poblacio, self.imp_empresa)
+        recapte = self.mercat.produirAccio(nom_accio)
         self.govern.accioFeta(nom_accio)
 
         self.govern.aprovarPresupostos(recapte)
 
         return self.retornaEstat()
 
-    def retornaRecompensa(self):
+    def retornaRecompensaActual(self):
 
         return self.mercat.retornaRecompensa()

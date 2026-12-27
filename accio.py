@@ -17,3 +17,6 @@ class accio():
     
     def retornaNom(self):
         return self.nom
+    
+    def retornaCost(self):
+        return self.cost

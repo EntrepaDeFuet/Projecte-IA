@@ -21,6 +21,7 @@ class govern():
 
         self.presupost = 1_000_000_000 #Presupost Inicial.
         self.accions = {}
+        self.initAccions()
 
     def initAccions(self):
 
@@ -53,6 +54,9 @@ class govern():
 
         construccioAlbergs = accio(250_000_000,"construccioAlbergs") #Disminueix la quantitat de sensellars.
         self.accions[construccioAlbergs.retornaNom()] = construccioAlbergs
+
+        pujarElSouMinim = accio(0, "pujarElSouMinim") #Augmenta una mica el sou dels treballadors
+        self.accions[pujarElSouMinim.retornaNom()] = pujarElSouMinim
 
         #Es poden afegir més?
 
