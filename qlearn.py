@@ -7,7 +7,7 @@ class qlearn():
     Atributs:
         - joc: Unitat on es produeixen els estats i els intercanvis entre actor i ambient.
         - Qtable: diccionari on s'enregistra els estats i les accions amb la recompensa acumulada.
-        - accionsPossibles: Diccionari d'accions donat un estat
+        - accions: Diccionari d'accions donat un estat
         - alpha: learning rate
         - gamma: Importancia de recompenses a futur respecte recompenses immediates
         - temperatura: Exploracio del softmax com mes alta mes aleatoria
@@ -23,11 +23,11 @@ class qlearn():
         - calcularInterval: Retorna en quin interval esta un valor
         - obtenirEstat: Retorna l'estat actual amb els intervals
         - inicialitzaQtable: S'inicialitza un estat amb les seves possibles accions a Qtable.
-        - inicialitzaAccions: Per mitjà d'un estat s'atribueixen les accions al diccionari.
-        - actualitzaQtable: Per mitjà d'un estat i una acció s'actualitza el valor de Qtable.
-        - obtindreRecompensa: S'extreu la recompensa de l'estat actual.
+        - inicialitzaEstat_Accions: Per mitjà d'un estat s'atribueixen les accions al diccionari.
+        - actualitzaEstat_Qtable: Per mitjà d'un estat i una acció s'actualitza el valor de Qtable.
+        - obtenirRecompensa: S'extreu la recompensa de l'estat actual.
         - governCaigut: Si el malestar ha superat el maxim retorna True
-        - obtindreDelta: es calcula el valor delta actual.
+        - obtenirDelta: es calcula el valor delta actual.
         - softmax: A partir d'un estat pren una decisió calculant probabilitats amb l'algorisme softmax.
         - ferMoviment: fa el canvi d'estat des d'un estat anterior a un de nou amb una acció, calcula delta i actualitza Qtable.
         - ferFinsFinalEpisodi: crida en loop la funció de fer moviment fins que finalitza l'episodi
@@ -208,21 +208,21 @@ class qlearn():
             self.reiniciaJoc()
             any = 0
 
-            while any < self.anysEpisodi and not self.governCaigut:
+            while any < self.anysEpisodi and not self.governCaigut():
                 estat = self.obtenirEstat()
 
                 if politica =="apresa":
                     nom_accio = self.millorAccio(estat)
                 elif politica == "aleatoria":
                     nom_accio = random.choice(self.accions[estat])
-                elif politica in self.accionsPossibles[estat]:
+                elif politica in self.accions[estat]:
                     nom_accio = politica
                 else:
                     nom_accio = "noIntervencio"
 
-            self.joc.efectuaAccio(nom_accio)
-            recompensaTotal += self.obtenirRecompensa()
-            any+=1
+                self.joc.efectuaAccio(nom_accio)
+                recompensaTotal += self.obtenirRecompensa()
+                any+=1
 
         return recompensaTotal/1_000
 
@@ -231,10 +231,10 @@ class qlearn():
             self.reiniciaJoc()
             any = 0
     
-            while any < self.anysEpisodi and not self.haCaigutGovern():
+            while any < self.anysEpisodi and not self.governCaigut():
     
-                nom_accio = self.millorAccio(self.obtindreEstat())
+                nom_accio = self.millorAccio(self.obtenirEstat())
                 self.joc.efectuaAccio(nom_accio)
                 any += 1
     
-                print("Any", any, nom_accio, "recompensa", round(self.obtindreRecompensa(), 2))
+                print("Any", any, nom_accio, "recompensa", round(self.obtenirRecompensa(), 2))
