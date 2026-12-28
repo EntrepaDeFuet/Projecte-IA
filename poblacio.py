@@ -63,7 +63,7 @@ class poblacio():
 
     def eventEmigracio(self):
 
-        if self.malestar > 1:
+        if self.malestar > 2:
             valor =random.uniform(1.75, 2.5)
         else:
             aleatori = random.uniform(1, 10)
