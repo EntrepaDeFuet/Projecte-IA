@@ -24,4 +24,64 @@ class qlearn():
 
     def __init__(self):
 
-        self.joc = joc
+        self.joc = joc()
+        self.Qtable = {}
+        self.accions = {}
+
+        self.alpha = 0.1
+        self.gamma = 0.9    #Aixo ja ho modificarem com calgui
+        self.temperatura = 5.0
+        self.temperaturaMinima = 0.05
+        self.decreixament = 0.9995  #Aquestes tres variables serveixen com a epsilon per al greedy pero amb el softmax
+
+        self.anysEpisodi = 30
+        self.malestarMaxim = 10 #So se si aixo cal que estigui aqui, pero el poso per si de cas
+
+        self.intervalsMalestar = (50, 75, 100, 125, 150, 200, 250, 300, 400, 600)
+        self.intervalsRate = (25, 50, 100, 150, 200, 400)
+        self.intervalsOficines = (20, 40, 60)
+        
+
+    def reinicaJoc(self):
+        self.joc = joc()
+
+    def calcularInterval(self, valor, intervals):
+        numInterval = 0
+        for tall in intervals:
+            if valor >= tall:
+                numInterval+=1
+
+        return numInterval
+
+    def obtenirEstat(self):
+        accions, estatMercat = self.joc.retornaEstat()
+        malestar, estatFons = estatMercat
+        rate, oficines = estatFons
+
+        malestar = self.calcularInterval(malestar, self.intervalsMalestar)
+        rate = self.calcularInterval(rate, self.intervalsRate)
+        oficines = self.calcularInterval(oficines, self.intervalsOficines)
+
+        estat = (accions, malestar, rate, oficines)
+
+        if estat not in self.Qtable:
+            self.inicialitzarAccions(estat)
+            self.inicialitzarQtable(estat)
+
+        return estat
+
+    def inicialitzarEstat_Accions(self, estat):
+
+        self.accions[estat] = estat[0]
+
+    def inicialitzarEstat_Qtable(self, estat):
+        self.Qtable[estat] = {}
+
+        for nom_accio in self.accions[estat]:
+            self.Qtable[estat][nom_accio] = 0
+
+    def actualitzarQtable(self, estat, nom_accio, delta):
+        self.Qtable[estat][nom_accio] += self.alpha * delta
+
+    def obtindreRecompensa(self):
+        return self.joc.retornaRecompensaActual()
