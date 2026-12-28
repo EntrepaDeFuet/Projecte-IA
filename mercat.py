@@ -71,15 +71,13 @@ class mercat():
     def accioConcreta(self, nom_accio):
 
         if nom_accio == "pujarImpostosEmpresa":
-            if self.imp_empresa < 0.925:
-                self.imp_empresa += 0.05
+            self.imp_empresa += 0.05
 
         elif nom_accio == "baixarImpostosEmpresa":
             if self.imp_empresa > 0.05:
                 self.imp_empresa -= 0.05
         elif nom_accio == "pujarImpostosPoblacio":
-            if self.imp_empresa < 0.925:
-                self.imp_poblacio += 0.025
+            self.imp_poblacio += 0.025
         elif nom_accio == "baixarImpostosPoblacio":
             if self.imp_poblacio > 0.025:
                 self.imp_poblacio -= 0.025
