@@ -4,7 +4,7 @@ from fonsInversio import fonsInversio as fons
 class mercat():
 
     """
-    mercat: Aquesta classe s'inicialitza cada cop utilitzan com a paràmetres dades extretes del entorn, del joc i del govern.
+    mercat: Aquesta classe s'inicialitza cada cop utilitzant com a paràmetres dades extretes del entorn, del joc i del govern.
     Qui disposa i calcula d'aquest objecte és el joc. Aquesta classe és invisible per la resta de classes.
 
     Atributs:
@@ -71,12 +71,14 @@ class mercat():
     def accioConcreta(self, nom_accio):
 
         if nom_accio == "pujarImpostosEmpresa":
-            self.imp_empresa += 0.05
+            if self.imp_empresa < 0.8:
+                self.imp_empresa += 0.05
         elif nom_accio == "baixarImpostosEmpresa":
             if self.imp_empresa > 0.05:
                 self.imp_empresa -= 0.05
         elif nom_accio == "pujarImpostosPoblacio":
-            self.imp_poblacio += 0.025
+            if self.imp_poblacio < 0.5:
+                self.imp_poblacio += 0.025
         elif nom_accio == "baixarImpostosPoblacio":
             if self.imp_poblacio > 0.025:
                 self.imp_poblacio -= 0.025
