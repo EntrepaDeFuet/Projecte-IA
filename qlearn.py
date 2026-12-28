@@ -37,24 +37,29 @@ class qlearn():
         
     """
 
-    def __init__(self):
+    def __init__(self, alpha=0.1, gamma=0.9, temperatura=5.0, temperaturaMinima=0.05, decreixament=0.9995,
+             anysEpisodi=15, malestarMaxim=4,
+             intervalsMalestar=(50, 75, 100, 125, 150, 200, 250, 300, 400, 600),
+             intervalsRate=(25, 50, 100, 150, 200, 400),
+             intervalsOficines=(20, 40, 60)):
 
         self.joc = joc()
         self.Qtable = {}
         self.accions = {}
 
-        self.alpha = 0.1
-        self.gamma = 0.9    #Aixo ja ho modificarem com calgui
-        self.temperatura = 5.0
-        self.temperaturaMinima = 0.05
-        self.decreixament = 0.9995  #Aquestes tres variables serveixen com a epsilon per al greedy pero amb el softmax
+        self.alpha = alpha
+        self.gamma = gamma    #Aixo ja ho modificarem com calgui
+        self.temperatura = temperatura
+        self.temperaturaMinima = temperaturaMinima
+        self.decreixament = decreixament  #Aquestes tres variables serveixen com a epsilon per al greedy pero amb el softmax
 
-        self.anysEpisodi = 15
-        self.malestarMaxim = 4 #So se si aixo cal que estigui aqui, pero el poso per si de cas
+        self.anysEpisodi = anysEpisodi
+        self.malestarMaxim = malestarMaxim
 
-        self.intervalsMalestar = (50, 75, 100, 125, 150, 200, 250, 300, 400, 600)
-        self.intervalsRate = (25, 50, 100, 150, 200, 400)
-        self.intervalsOficines = (20, 40, 60)
+        self.intervalsMalestar = intervalsMalestar
+        self.intervalsRate = intervalsRate
+        self.intervalsOficines = intervalsOficines
+        self.historial = []
         
 
     def reiniciaJoc(self):
@@ -171,6 +176,7 @@ class qlearn():
             recompensaTotal += self.obtenirRecompensa()
             any += 1
 
+        self.historial.append(recompensaTotal)
         return recompensaTotal
 
     def train(self):
