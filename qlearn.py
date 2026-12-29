@@ -16,6 +16,7 @@ class qlearn():
         - anysEpisodi: Numero d'accions d'un episodi
         - malestarMaxim: si el malestar supera aixo el govern cau
         - intervalMalestar, intervalRate, intervalOficines: Dividim amb intervals per reduir la taulaQ i els estats
+        - Historial: llista de les recompenses totals dels episodis per ajudar amb la recoleccio de dades
 
         
     Mètodes:

@@ -82,7 +82,7 @@ class mercat():
             if self.imp_poblacio > 0.025:
                 self.imp_poblacio -= 0.025
         elif nom_accio == "invertirObraPrivada":
-            self.fonsInversio.rate += 20_000
+            self.fonsInversio.rate += 10_000
         elif nom_accio == "topallDeLloguers":
             self.costHabitabilitatMitja = self.costHabitabilitatMitja *(0.9)
             if self.fonsInversio.rate > 10_000:

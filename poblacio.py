@@ -54,7 +54,7 @@ class poblacio():
 
     def actualitzarMalestar(self, costHabitabilitatMitja):
 
-        malestarEsforc = costHabitabilitatMitja/self.souMitjaTreballador
+        malestarEsforc = 2.86 * (costHabitabilitatMitja/self.souMitjaTreballador)
         malestarPersonesPerHabitatge = ((self.personesPerHabitatge/3) -1)*2
         malestarSensellar = (self.personesSenseLlar/self.poblacio)*10
 
@@ -152,6 +152,3 @@ class poblacio():
 
         return total * imp_poblacio
     
-
-
-
