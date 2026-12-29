@@ -1,0 +1,6 @@
+malestar esforç = 1
+malestar persones habitatge = 2
+malestar sense llar = 10
+
+invertir obra privada = 20_000
+
