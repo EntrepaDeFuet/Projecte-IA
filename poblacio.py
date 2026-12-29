@@ -110,7 +110,7 @@ class poblacio():
     def actualitzacioArtificialSenseLlar(self):
         #Els albergs municipals tenen entre 30 i 50 places. Es prendrà 40 com a mitjana per tal dels càlculs.
         # Donat que el govern inverteix 250_000_000 i un alberg municipal té un cost aproximat de 2.5M d'€
-        # Es calcula que el nombre de sense sostre que accedeixen al alber és d'uns 4_0000 cada cop.
+        # Es calcula que el nombre de sense sostre que accedeixen al alber és d'uns 40_000 cada cop.
         
         #Es calcula que només entre el 20% i el 35% de les persones que accedeixen a un alberg poden tornar a 
         #integrar-se en la societat... Aquest món és una merda.
