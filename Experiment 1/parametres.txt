@@ -1,0 +1,5 @@
+malestar Esforç = 1
+malestar Persones Per habitatge = 2
+malestar Sense Sostre = 10
+
+Invertir Obra Privada = 20_000

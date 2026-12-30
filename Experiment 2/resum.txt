@@ -1,0 +1,25 @@
+RESUM DE L'ESTUDI
+5 llavors, 1000 partides per avaluació
+
+Recompensa per partida (mitjana ± desviació entre llavors)
+  invertirObraPrivada          -12.87 ± 0.19   malestar 1.35
+  construirHabitatgePublic     -14.33 ± 0.13   malestar 0.96
+  baixarImpostosPoblacio       -15.78 ± 0.15   malestar 1.06
+  aleatoria                    -16.42 ± 0.18   malestar 1.04
+  apresa                       -16.73 ± 1.71   malestar 1.17
+  pujarElSouMinim              -17.22 ± 0.21   malestar 1.70
+  ajudesLloguer                -18.92 ± 0.17   malestar 2.18
+  construccioAlbergs           -19.84 ± 0.12   malestar 1.33
+  pujarImpostosEmpresa         -20.38 ± 0.17   malestar 1.35
+  baixarImpostosEmpresa        -20.38 ± 0.17   malestar 1.35
+  noIntervencio                -20.38 ± 0.17   malestar 1.35
+  topallDeLloguers             -27.89 ± 0.06   malestar 2.18
+  pujarImpostosPoblacio        -34.75 ± 0.09   malestar 2.31
+
+La política apresa fa -3.86 punts respecte a la millor política fixa (invertirObraPrivada).
+
+Millor valor de cada paràmetre (si la diferència és menor que la desviació, no és concloent)
+  alpha          0.3        -15.32 ± 0.91
+  gamma          0          -16.40 ± 1.15
+  decreixament   0.999      -16.56 ± 1.18
+  intervals      pocs       -16.02 ± 1.86

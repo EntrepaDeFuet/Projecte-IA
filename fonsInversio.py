@@ -59,12 +59,12 @@ class fonsInversio():
         self.oficines+= oficinesNoves
 
     def triaEstrategia(self):
-        aleatori = random.randint(1,4)
-        if aleatori < 3:
+        aleatori = random.randint(1,3)
+        if aleatori == 1:
             self.apujaRate()
-        elif aleatori == 3:
+        elif aleatori == 2:
             self.disminueixRate()
-        elif aleatori == 4:
+        elif aleatori == 3:
             self.construeixOficines()
 
     def exerciciFiscal(self, costHabitabilitatMitja):

@@ -29,8 +29,8 @@ class mercat():
         self.fonsInversio = fons()
         self.habitatges = 27_100_000    
         self.costHabitabilitatMitja = 1_100
-        self.imp_poblacio = 0.1
-        self.imp_empresa = 0.3
+        self.imp_poblacio = 0.25
+        self.imp_empresa = 0.35
         self.poblacio = poblacio(self.costHabitabilitatMitja,self.habitatges, self.imp_poblacio)
         
     def produirAccio(self,nom_accio):
@@ -83,7 +83,7 @@ class mercat():
             if self.imp_poblacio > 0.025:
                 self.imp_poblacio -= 0.025
         elif nom_accio == "invertirObraPrivada":
-            self.fonsInversio.rate += 20_000
+            self.fonsInversio.rate += 10_000
         elif nom_accio == "topallDeLloguers":
             self.costHabitabilitatMitja = self.costHabitabilitatMitja *(0.9)
             if self.fonsInversio.rate > 10_000:

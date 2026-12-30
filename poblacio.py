@@ -32,12 +32,12 @@ class poblacio():
     def __init__(self, costHabitabilitatMitja, vivendesDisponibles,imp_poblacio):
         #Són dades d'exemple, no són definitives.
         self.poblacio = 49_935_642 #Més
-        self.souMitjaTreballadorBrut = 1300
+        self.souMitjaTreballadorBrut = 2400
         self.souMitjaTreballador = 0
         self.actualitzarSouMitja(imp_poblacio)
         self.personesPerHabitatge = 0 #En Mitja
         self.actualitzarPersonesPerHabitatge(costHabitabilitatMitja,vivendesDisponibles)
-        self.personesSenseLlar = 20_000 # Per definir.
+        self.personesSenseLlar = 30_000  
         self.malestar = 0
         self.actualitzarMalestar(costHabitabilitatMitja)
 
@@ -54,7 +54,7 @@ class poblacio():
 
     def actualitzarMalestar(self, costHabitabilitatMitja):
 
-        malestarEsforc = costHabitabilitatMitja/self.souMitjaTreballador
+        malestarEsforc = (costHabitabilitatMitja/self.souMitjaTreballador)*2.86
         malestarPersonesPerHabitatge = ((self.personesPerHabitatge/3) -1)*2
         malestarSensellar = (self.personesSenseLlar/self.poblacio)*10
 

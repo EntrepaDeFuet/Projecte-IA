@@ -187,7 +187,8 @@ class qlearn():
         mitjanaAnterior = None
         acabat = False
 
-        while episodi < 30_000 and not acabat:
+        #while episodi < 30_000 and not acabat:
+        while episodi < 30_000:
 
             explorant = self.temperatura > self.temperaturaMinima
 
